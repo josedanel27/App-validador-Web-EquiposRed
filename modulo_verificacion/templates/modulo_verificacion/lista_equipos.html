@@ -1,0 +1,69 @@
+{% extends 'modulo_verificacion/dash.html' %}
+
+{% block title %}Gestión de Equipos{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="p-6 border-b border-gray-50 flex justify-between items-center">
+        <h2 class="text-xl font-bold text-gray-800">Equipos de Red Activos</h2>
+        <a href="{% url 'addequipo' %}" class="bg-[#001f3f] text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-blue-900 transition">
+            + Nuevo Equipo
+        </a>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-50 text-gray-400 text-xs uppercase tracking-wider">
+                    <th class="p-4 font-semibold text-center w-20">Estado</th>
+                    <th class="p-4 font-semibold">Nombre del Equipo</th>
+                    <th class="p-4 font-semibold">Dirección IP</th>
+                    <th class="p-4 font-semibold">Proyecto</th>
+                    <th class="p-4 font-semibold text-right">Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                {% for equipo in equipos %}
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="p-4 text-center">
+                        <form action="{% url 'borrarequipos' equipo.pk %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit" 
+                                    onclick="return confirm('¿Deseas dar de baja este equipo?')"
+                                    class="group relative inline-flex items-center justify-center w-10 h-10 text-red-500 hover:bg-red-50 rounded-full transition"
+                                    title="Desactivar registro">
+                                <i class="fa-solid fa-toggle-on text-2xl group-hover:hidden"></i>
+                                <i class="fa-solid fa-toggle-off text-2xl hidden group-hover:block"></i>
+                            </button>
+                        </form>
+                    </td>
+                    
+                    <td class="p-4">
+                        <span class="font-bold text-gray-800">{{ equipo.nombre_equipo }}</span>
+                    </td>
+                    <td class="p-4 font-mono text-sm text-gray-600">
+                        {{ equipo.ip_equipo }}
+                    </td>
+                    <td class="p-4">
+                        <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-md">
+                            {{ equipo.id_proyecto.nombre }}
+                        </span>
+                    </td>
+                    <td class="p-4 text-right space-x-2">
+                        <a href="#" class="text-blue-600 hover:text-blue-900" title="Editar">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="p-12 text-center text-gray-400 italic">
+                        No hay equipos activos en este momento.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

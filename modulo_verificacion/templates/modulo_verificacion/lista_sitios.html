@@ -1,0 +1,74 @@
+{% extends 'modulo_verificacion/dash.html' %}
+
+{% block title %}Gestión de Sitios Web{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="p-6 border-b border-gray-50 flex justify-between items-center">
+        <div>
+            <h2 class="text-xl font-bold text-gray-800">Sitios Web en Monitoreo</h2>
+            <p class="text-sm text-gray-500">Administra las URLs y su pertenencia a proyectos.</p>
+        </div>
+        <a href="{% url 'addsitio' %}" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-green-700 transition shadow-sm">
+            + Nuevo Sitio
+        </a>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-50 text-gray-400 text-xs uppercase tracking-wider">
+                    <th class="p-4 font-semibold text-center w-20">Estado</th>
+                    <th class="p-4 font-semibold">Sitio / URL</th>
+                    <th class="p-4 font-semibold">Proyecto Asociado</th>
+                    <th class="p-4 font-semibold text-right">Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                {% for sitio in sitios %}
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="p-4 text-center">
+                        <form action="{% url 'delsitios' sitio.pk %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit" 
+                                    onclick="return confirm('¿Deseas dejar de monitorear este sitio?')"
+                                    class="group relative inline-flex items-center justify-center w-10 h-10 text-green-600 hover:bg-green-50 rounded-full transition"
+                                    title="Desactivar monitoreo">
+                                <i class="fa-solid fa-toggle-on text-2xl group-hover:hidden"></i>
+                                <i class="fa-solid fa-toggle-off text-2xl hidden group-hover:block text-gray-300"></i>
+                            </button>
+                        </form>
+                    </td>
+                    
+                    <td class="p-4">
+                        <div class="flex flex-col">
+                            <span class="font-bold text-gray-800">{{ sitio.nombre_sitio }}</span>
+                            <span class="text-xs text-blue-600 font-mono truncate max-w-xs">{{ sitio.url_sitio }}</span>
+                        </div>
+                    </td>
+
+                    <td class="p-4">
+                        <span class="px-2 py-1 bg-gray-100 text-gray-600 text-[10px] uppercase font-bold rounded">
+                            {{ sitio.id_proyecto.nombre }}
+                        </span>
+                    </td>
+
+                    <td class="p-4 text-right space-x-2">
+                        <a href="#" class="text-gray-400 hover:text-blue-900 transition" title="Editar Configuración">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="p-16 text-center">
+                        <i class="fa-solid fa-globe text-gray-200 text-6xl mb-4"></i>
+                        <p class="text-gray-400 italic">No hay sitios web activos para gestionar.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

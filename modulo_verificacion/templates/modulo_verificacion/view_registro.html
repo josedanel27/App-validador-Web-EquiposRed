@@ -1,0 +1,70 @@
+{% extends 'modulo_verificacion/dash.html' %}
+
+{% block title %}Registrar Nuevo Recurso{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <p class="text-gray-600">Selecciona el tipo de elemento que deseas dar de alta en el sistema de monitoreo.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    
+    <a href="{% url 'addequipo' %}" class="group bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-blue-500 hover:shadow-xl transition-all duration-300 text-center">
+        <div class="w-20 h-20 bg-blue-50 text-blue-900 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-[#001f3f] group-hover:text-white transition-colors">
+            <i class="fa-solid fa-network-wired text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Equipo de Red</h3>
+        <p class="text-gray-500 text-sm">Registra routers, switches o puntos de acceso mediante IP para monitoreo ICMP.</p>
+        <div class="mt-6 text-blue-900 font-semibold text-sm flex items-center justify-center">
+            Comenzar <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+        </div>
+    </a>
+
+    <a href="{% url 'addsitio' %}" class="group bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-green-500 hover:shadow-xl transition-all duration-300 text-center">
+        <div class="w-20 h-20 bg-green-50 text-green-700 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors">
+            <i class="fa-solid fa-globe text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Sitio Web</h3>
+        <p class="text-gray-500 text-sm">Añade URLs para supervisar disponibilidad HTTP, códigos de estado y latencia web.</p>
+        <div class="mt-6 text-green-700 font-semibold text-sm flex items-center justify-center">
+            Comenzar <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+        </div>
+    </a>
+
+    <a href="{% url 'addanuncio' %}" class="group bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-yellow-500 hover:shadow-xl transition-all duration-300 text-center">
+        <div class="w-20 h-20 bg-yellow-50 text-yellow-700 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+            <i class="fa-solid fa-calendar-plus text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Mantenimiento</h3>
+        <p class="text-gray-500 text-sm">Programa ventanas de mantenimiento para notificar al equipo y evitar falsas alertas.</p>
+        <div class="mt-6 text-yellow-700 font-semibold text-sm flex items-center justify-center">
+            Comenzar <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+        </div>
+    </a>
+
+    <a href="{% url 'addproyecto' %}" class="group bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-purple-500 hover:shadow-xl transition-all duration-300 text-center">
+        <div class="w-20 h-20 bg-purple-50 text-purple-700 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-purple-700 group-hover:text-white transition-colors">
+            <i class="fa-solid fa-diagram-project text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Nuevo Proyecto</h3>
+        <p class="text-gray-500 text-sm">Crea contenedores para agrupar equipos y sitios web por sedes, clientes o departamentos.</p>
+        <div class="mt-6 text-purple-700 font-semibold text-sm flex items-center justify-center">
+            Comenzar <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+        </div>
+    </a>
+
+    {% if user.is_staff %}
+    <a href="{% url 'addusuario' %}" class="group bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-red-500 hover:shadow-xl transition-all duration-300 text-center">
+        <div class="w-20 h-20 bg-red-50 text-red-700 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-red-700 group-hover:text-white transition-colors">
+            <i class="fa-solid fa-user-plus text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Nuevo Usuario</h3>
+        <p class="text-gray-500 text-sm">Da de alta a nuevos operadores o administradores para que accedan a la plataforma.</p>
+        <div class="mt-6 text-red-700 font-semibold text-sm flex items-center justify-center">
+            Comenzar <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+        </div>
+    </a>
+    {% endif %}
+
+</div>
+{% endblock %}

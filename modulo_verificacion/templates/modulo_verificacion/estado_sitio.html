@@ -1,0 +1,74 @@
+{% extends 'modulo_verificacion/dash.html' %}
+
+{% block title %}Estado de Sitios Web{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex justify-between items-center">
+    <p class="text-gray-600">Monitoreo en tiempo real de servicios externos e internos.</p>
+    <span class="text-xs bg-gray-200 text-gray-700 px-3 py-1 rounded-full animate-pulse">
+        <i class="fa-solid fa-circle text-green-500 mr-1"></i> Actualizado hace: 1 min
+    </span>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for sitio in sitios %}
+    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 hover:shadow-lg transition-shadow">
+        <div class="p-5">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800">{{ sitio.nombre }}</h3>
+                    <a href="{{ sitio.url }}" target="_blank" class="text-xs text-blue-600 hover:underline">
+                        {{ sitio.url|truncatechars:30 }} <i class="fa-solid fa-external-link text-[10px]"></i>
+                    </a>
+                </div>
+                {% if sitio.status_code == 200 %}
+                    <span class="bg-green-100 text-green-800 text-sm font-bold px-3 py-1 rounded-lg">
+                        {{ sitio.status_code }} OK
+                    </span>
+                {% elif sitio.status_code >= 400 %}
+                    <span class="bg-red-100 text-red-800 text-sm font-bold px-3 py-1 rounded-lg">
+                        {{ sitio.status_code }} ERR
+                    </span>
+                {% else %}
+                    <span class="bg-yellow-100 text-yellow-800 text-sm font-bold px-3 py-1 rounded-lg">
+                        {{ sitio.status_code }} WARN
+                    </span>
+                {% endif %}
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-gray-500">Latencia de respuesta</span>
+                        <span class="font-semibold {% if sitio.latencia > 500 %}text-red-600{% else %}text-green-600{% endif %}">
+                            {{ sitio.latencia }} ms
+                        </span>
+                    </div>
+                    <div class="w-full bg-gray-100 rounded-full h-2">
+                        {% widthratio sitio.latencia 1000 100 as lat_percent %}
+                        <div class="h-2 rounded-full {% if sitio.latencia > 500 %}bg-red-500{% else %}bg-green-500{% endif %}" 
+                             style="width: {{ lat_percent|default:5 }}%"></div>
+                    </div>
+                </div>
+
+                <div class="flex items-center text-xs text-gray-400">
+                    <i class="fa-solid fa-clock-rotate-left mr-2"></i>
+                    <span>Última revisión: {{ sitio.ultima_revision|time:"H:i:s" }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-gray-50 px-5 py-3 border-t border-gray-50 flex justify-end">
+            <button class="text-xs font-semibold text-blue-900 hover:text-blue-700">
+                <i class="fa-solid fa-chart-line mr-1"></i> Ver Historial
+            </button>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-span-full py-20 text-center">
+        <i class="fa-solid fa-globe text-gray-200 text-6xl mb-4"></i>
+        <p class="text-gray-500">No hay sitios registrados para monitoreo.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

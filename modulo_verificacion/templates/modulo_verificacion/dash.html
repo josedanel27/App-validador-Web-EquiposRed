@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOC Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <div class="flex h-screen overflow-hidden">
+        <aside class="w-64 bg-[#001f3f] text-white flex-shrink-0 hidden md:flex flex-col">
+            <div class="p-6 text-2xl font-bold border-b border-blue-900">
+                <i class="fa-solid fa-server mr-2"></i> Monitor Pro
+            </div>
+            
+            <nav class="flex-1 mt-6 px-4 space-y-2">
+                <a href="{% url 'inicio' %}" class="flex items-center p-3 rounded-lg hover:bg-blue-800 transition">
+                    <i class="fa-solid fa-house w-6"></i> Inicio
+                </a>
+                <a href="{% url 'sitios' %}" class="flex items-center p-3 rounded-lg hover:bg-blue-800 transition">
+                    <i class="fa-solid fa-globe w-6"></i> Estado sitios web
+                </a>
+                <a href="{% url 'equipos' %}" class="flex items-center p-3 rounded-lg hover:bg-blue-800 transition">
+                    <i class="fa-solid fa-microchip w-6"></i> Estado equipos red
+                </a>
+                <a href="{% url 'registros' %}" class="flex items-center p-3 rounded-lg hover:bg-blue-800 transition">
+                    <i class="fa-solid fa-plus w-6"></i> Registrar nuevo
+                </a>
+                <a href="{% url 'gestion' %}" class="flex items-center p-3 rounded-lg hover:bg-blue-800 transition">
+                     <i class="fa-solid fa-gears w-6"></i> Gestión
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-blue-900">
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="w-full flex items-center p-3 text-red-400 hover:bg-red-900/20 rounded-lg transition">
+                        <i class="fa-solid fa-right-from-bracket w-6"></i> Cerrar sesión
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-y-auto">
+            <header class="bg-white shadow-sm p-4 flex justify-between items-center">
+                <div class="flex items-center">
+                    <button class="md:hidden mr-4 text-gray-600">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-semibold text-gray-800">{% block title %}Panel de Control{% endblock %}</h1>
+                </div>
+                <div class="flex items-center space-y-2">
+                    <span class="text-sm text-gray-500 mr-4">Hola, {{ user.username }}</span>
+                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-800 font-bold">
+                        {{ user.username|first|upper }}
+                    </div>
+                </div>
+            </header>
+
+            <main class="p-6">
+                {% block content %}
+                {% endblock %}
+            </main>
+        </div>
+    </div>
+
+</body>
+</html>
